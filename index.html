@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Akshat Rathod — Issue 01: Starting from zero. Risograph-printed student zine portfolio.">
+  <title>Akshat Rathod — Issue 01: Starting from zero</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#entries">Skip to entries</a>
+
+  <!-- SPREAD 01: COVER (approved first screen) -->
+  <section class="cover" id="cover" aria-label="Zine cover: Akshat Rathod, Issue 01: Starting from zero">
+    <!-- Flat risograph ink blocks (multiply overprint, zero gradients, zero shadows) -->
+    <div class="ink-layer ink-layer--pink" aria-hidden="true">
+      <div class="block block-pink-top"></div>
+      <div class="block block-pink-bar"></div>
+    </div>
+
+    <div class="ink-layer ink-layer--yellow" aria-hidden="true">
+      <div class="block block-yellow-main"></div>
+      <div class="block block-yellow-strip"></div>
+    </div>
+
+    <!-- Press registration marks -->
+    <span class="reg-mark reg-mark--tl" aria-hidden="true">+</span>
+    <span class="reg-mark reg-mark--tr" aria-hidden="true">+</span>
+    <span class="reg-mark reg-mark--bl" aria-hidden="true">+</span>
+    <span class="reg-mark reg-mark--br" aria-hidden="true">+</span>
+
+    <!-- Top masthead: uneven 3-column spread -->
+    <header class="masthead">
+      <div class="masthead-col masthead-col--issue">
+        <span class="issue-stamp">
+          <span class="issue-num">ISSUE 01</span>
+          <span class="issue-title">Starting from zero</span>
+        </span>
+      </div>
+
+      <div class="masthead-col masthead-col--who">
+        <p><strong>BTech CSE, 1st Year</strong></p>
+        <p>Vedam School of Technology, Pune</p>
+      </div>
+
+      <div class="masthead-col masthead-col--date">
+        <p class="mono-meta">VOL. 01</p>
+        <p class="mono-meta">DEC 2026</p>
+      </div>
+    </header>
+
+    <!-- Centerpiece: variable-width name filling the first screen with pink + blue register snap -->
+    <div class="name-stage" aria-label="Akshat Rathod">
+      <p class="name-ghost ink-reg ink-reg--pink" aria-hidden="true" data-var-name>
+        <span>AKSHAT</span>
+        <span>RATHOD</span>
+      </p>
+      <h1 class="name-primary ink-reg ink-reg--blue" data-var-name>
+        <span>AKSHAT</span>
+        <span>RATHOD</span>
+      </h1>
+    </div>
+
+    <!-- Lower uneven spread: notes, links, languages & jump nav -->
+    <div class="cover-footer">
+      <div class="footer-col footer-col--notes">
+        <p class="col-label">EDITOR&rsquo;S NOTE</p>
+        <p class="footer-copy">
+          First-year student zine &mdash; no invented projects yet.
+          A plain record of what I build and learn from day one.
+        </p>
+        <p class="footer-links">
+          <a href="mailto:akshatrathod167@gmail.com">Email</a>
+          <span aria-hidden="true">/</span>
+          <a href="https://github.com/akshatrathod167" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <span aria-hidden="true">/</span>
+          <a href="https://www.linkedin.com/in/akshatrathod09/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </p>
+      </div>
+
+      <div class="footer-col footer-col--langs">
+        <p class="col-label">CONTENTS</p>
+        <nav class="cover-toc" aria-label="Zine contents">
+          <a href="#entries">02 / Entries Log</a>
+          <a href="#learning">03 / Learning Now</a>
+          <a href="#contact">04 / Resume &amp; Contact</a>
+        </nav>
+      </div>
+
+      <div class="footer-col footer-col--sticker-slot" aria-hidden="true">
+        <p class="slot-hint">MOVE CURSOR / FINGER<br>TO STRETCH THE TYPE</p>
+      </div>
+    </div>
+
+    <!-- Draggable bright sticker: lives on the cover so it never obscures inside spreads -->
+    <a class="resume-sticker" id="resume-sticker" href="./Akshat Rathod_E26B03F2470.pdf" target="_blank"
+      rel="noopener noreferrer" aria-label="Open resume PDF (drag to move, tap or click to open)" draggable="false">
+      <svg class="sticker-bg" viewBox="0 0 180 180" width="180" height="180" aria-hidden="true" focusable="false">
+        <polygon fill="#FFE800" stroke="#0047BB" stroke-width="3" stroke-linejoin="round"
+          points="90,4 106,19 127,12 135,32 157,34 156,55 174,66 164,86 176,105 159,119 162,140 141,146 135,167 114,164 100,178 82,166 61,173 53,153 31,151 32,130 14,119 24,99 12,80 29,66 26,45 47,39 53,18 74,21" />
+        <circle cx="90" cy="90" r="61" fill="none" stroke="#FF48B0" stroke-width="7" />
+      </svg>
+      <span class="sticker-text">
+        <span class="sticker-kicker">DRAG OR TAP</span>
+        <span class="sticker-main">RESUME</span>
+        <span class="sticker-sub">PDF &#8599;</span>
+      </span>
+    </a>
+  </section>
+
+  <main>
+    <!-- SPREAD 02: ENTRIES LOG -->
+    <section class="spread spread--log" id="entries" aria-labelledby="entries-heading">
+      <div class="spread-ink" aria-hidden="true">
+        <div class="block block-log-yellow"></div>
+        <div class="block block-log-pink"></div>
+      </div>
+
+      <span class="reg-mark reg-mark--tl" aria-hidden="true">+</span>
+      <span class="reg-mark reg-mark--tr" aria-hidden="true">+</span>
+
+      <div class="spread-head">
+        <div class="spread-num-wrap" aria-hidden="true">
+          <span class="spread-num-ghost">02</span>
+          <span class="spread-num">02</span>
+        </div>
+        <div class="spread-head-copy">
+          <p class="spread-kicker">PAGE 02 &middot; DATED RECORDS</p>
+          <h2 class="spread-title" id="entries-heading">ENTRIES LOG</h2>
+        </div>
+        <p class="spread-count" id="entry-count">Loading&hellip;</p>
+      </div>
+
+      <div class="log-layout">
+        <aside class="log-rail">
+          <p class="col-label">INDEX RULES</p>
+          <p class="rail-copy">
+            Every entry lives in one file: <code>entries.js</code>. Newest dates sit at the top.
+          </p>
+          <div class="rail-stamp">
+            <span>STATUS:</span>
+            <strong>NO PROJECTS YET</strong>
+          </div>
+          <p class="rail-copy rail-copy--small">
+            Honest starting point &mdash; real work will be logged here as I finish it.
+          </p>
+        </aside>
+
+        <div class="log-main">
+          <div class="entries-feed" id="entries-list">
+            <noscript>
+              <article class="zine-entry">
+                <div class="zine-entry-meta">
+                  <span class="zine-entry-id">001</span>
+                  <time class="zine-entry-date" datetime="2026-12-30">2026-12-30</time>
+                  <span class="zine-tag">SITE</span>
+                </div>
+                <div class="zine-entry-body">
+                  <h3 class="zine-entry-title">Building this site</h3>
+                  <p class="zine-entry-summary">
+                    Enable JavaScript to load all dated entries from <code>entries.js</code>.
+                  </p>
+                </div>
+              </article>
+            </noscript>
+          </div>
+
+          <div class="log-more">
+            <p class="log-more-label">END OF ISSUE 01 LOG</p>
+            <p class="log-more-copy">
+              Next slots (<code>002</code>, <code>003</code>, &hellip;) are open and waiting for real builds, notes, or
+              experiments.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPREAD 03: LEARNING NOW -->
+    <section class="spread spread--learning" id="learning" aria-labelledby="learning-heading">
+      <div class="spread-ink" aria-hidden="true">
+        <div class="block block-learn-pink"></div>
+        <div class="block block-learn-yellow"></div>
+      </div>
+
+      <span class="reg-mark reg-mark--tl" aria-hidden="true">+</span>
+      <span class="reg-mark reg-mark--tr" aria-hidden="true">+</span>
+
+      <div class="learning-grid">
+        <!-- Bold cobalt blue slab column -->
+        <div class="learning-slab">
+          <p class="spread-kicker spread-kicker--inverted">PAGE 03 &middot; BENCH NOTES</p>
+          <h2 class="slab-title" id="learning-heading">LEARNING<br>NOW</h2>
+
+          <ul class="lang-stack" aria-label="Languages currently learning">
+            <li class="lang-item lang-item--1">HTML</li>
+            <li class="lang-item lang-item--2">CSS</li>
+            <li class="lang-item lang-item--3">JavaScript</li>
+            <li class="lang-item lang-item--4">Java</li>
+            <li class="lang-item lang-item--5">Python</li>
+          </ul>
+
+          <p class="slab-footnote">
+            Listed plainly &mdash; no percentage bars or self-awarded ratings.
+          </p>
+        </div>
+
+        <!-- Uneven paper editorial column -->
+        <div class="learning-notes">
+          <div class="note-block">
+            <p class="col-label">DEGREE &amp; COLLEGE</p>
+            <p class="note-headline">BTech CSE, 1st Year</p>
+            <p class="note-copy">Vedam School of Technology, Pune.</p>
+          </div>
+
+          <div class="note-block">
+            <p class="col-label">CURRENT COURSEWORK</p>
+            <p class="note-copy">
+              <span class="todo-tag todo-tag--inline">TODO</span>
+              List the specific 1st-year subjects or lab topics you are studying right now.
+            </p>
+          </div>
+
+          <div class="note-block">
+            <p class="col-label">READING / REFERENCES</p>
+            <p class="note-copy">
+              <span class="todo-tag todo-tag--inline">TODO</span>
+              Optional: add docs, books, or lecture notes you keep coming back to.
+            </p>
+          </div>
+
+          <div class="next-issue-callout">
+            <span class="callout-stamp">UP NEXT</span>
+            <p>
+              When the first project is done, it gets a numbered spread inside <strong>Issue 01</strong> &mdash; not a
+              placeholder card.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPREAD 04: BACK COVER — RESUME & CONTACT -->
+    <section class="spread spread--back" id="contact" aria-labelledby="contact-heading">
+      <div class="spread-ink" aria-hidden="true">
+        <div class="block block-back-pink"></div>
+        <div class="block block-back-yellow"></div>
+      </div>
+
+      <span class="reg-mark reg-mark--tl" aria-hidden="true">+</span>
+      <span class="reg-mark reg-mark--tr" aria-hidden="true">+</span>
+      <span class="reg-mark reg-mark--bl" aria-hidden="true">+</span>
+      <span class="reg-mark reg-mark--br" aria-hidden="true">+</span>
+
+      <div class="spread-head spread-head--back">
+        <div class="spread-num-wrap" aria-hidden="true">
+          <span class="spread-num-ghost">04</span>
+          <span class="spread-num">04</span>
+        </div>
+        <div class="spread-head-copy">
+          <p class="spread-kicker">BACK COVER &middot; DIRECT LINES</p>
+          <h2 class="spread-title" id="contact-heading">RESUME &amp; CONTACT</h2>
+        </div>
+      </div>
+
+      <div class="back-grid">
+        <div class="resume-sheet">
+          <p class="col-label col-label--blue">CV / RESUME</p>
+          <h3 class="resume-sheet-title">Take the PDF copy.</h3>
+          <p class="resume-sheet-copy">
+            Same file linked from the yellow sticker on the cover.
+          </p>
+          <a class="resume-cta" href="./Akshat Rathod_E26B03F2470.pdf" target="_blank" rel="noopener noreferrer">
+            OPEN RESUME PDF &#8599;
+          </a>
+          <p class="resume-meta">
+            UPDATED: <strong>30/12/2026</strong> &middot;
+            SIZE:
+            <strong>677 KB</strong>
+          </p>
+        </div>
+
+        <div class="contact-sheet">
+          <p class="col-label">REACH ME</p>
+          <dl class="contact-dl">
+            <div class="contact-row">
+              <dt>Email</dt>
+              <dd><a href="mailto:akshatrathod167@gmail.com">akshatrathod167@gmail.com</a></dd>
+            </div>
+            <div class="contact-row">
+              <dt>LinkedIn</dt>
+              <dd><a href="https://www.linkedin.com/in/akshatrathod09/" target="_blank"
+                  rel="noopener noreferrer">linkedin.com/in/akshatrathod09 &#8599;</a></dd>
+            </div>
+            <div class="contact-row">
+              <dt>GitHub</dt>
+              <dd><a href="https://github.com/akshatrathod167" target="_blank"
+                  rel="noopener noreferrer">github.com/akshatrathod167 &#8599;</a></dd>
+            </div>
+            <div class="contact-row">
+              <dt>Campus</dt>
+              <dd>Vedam School of Technology, Pune</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <footer class="colophon">
+        <p class="colophon-title">ISSUE 01: STARTING FROM ZERO</p>
+        <p class="colophon-meta">Akshat Rathod &middot; BTech CSE, 1st Year &middot; Dec 2026 &middot; Plain HTML, CSS
+          &amp; JS</p>
+        <a class="back-to-top" href="#cover">&uarr; Back to cover</a>
+      </footer>
+    </section>
+  </main>
+
+  <script src="entries.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

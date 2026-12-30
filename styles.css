@@ -1,0 +1,1216 @@
+/* Risograph Student Zine — "Issue 01: Starting from zero"
+   Full 4-spread edition: Cover, Entries Log, Learning Now, Back Cover (Resume & Contact).
+   Palette strictly: #0047BB (blue), #FF48B0 (fluorescent pink), #FFE800 (yellow), #F2F2EE (paper).
+   Zero gradients. Zero shadows. Overprint via mix-blend-mode: multiply. */
+
+:root {
+  --blue: #0047BB;
+  --pink: #FF48B0;
+  --yellow: #FFE800;
+  --paper: #F2F2EE;
+
+  --font-display: "Anybody", "Arial Black", sans-serif;
+  --font-body: "Atkinson Hyperlegible", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Driven dynamically by pointer position on the cover */
+  --name-wdth: 100;
+  --name-wght: 850;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--paper);
+  color: var(--blue);
+  font-family: var(--font-body);
+  -webkit-text-size-adjust: 100%;
+}
+
+a {
+  color: var(--blue);
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  background-color: var(--yellow);
+  color: var(--blue);
+  padding: 0.05em 0.3em;
+  border: 2px solid var(--blue);
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 0.65rem 1rem;
+  background-color: var(--blue);
+  color: var(--yellow);
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 110, "wght" 800;
+  font-size: 0.85rem;
+  text-decoration: none;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+}
+
+/* =====================================================================
+   SHARED INK, REGISTRATION & TYPOGRAPHY
+   ===================================================================== */
+
+.ink-layer,
+.spread-ink {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: multiply;
+}
+
+.block {
+  position: absolute;
+}
+
+.reg-mark {
+  position: absolute;
+  z-index: 4;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--blue);
+  pointer-events: none;
+  user-select: none;
+}
+
+.reg-mark--tl { top: 0.45rem; left: 0.55rem; }
+.reg-mark--tr { top: 0.45rem; right: 0.55rem; }
+.reg-mark--bl { bottom: 0.45rem; left: 0.55rem; }
+.reg-mark--br { bottom: 0.45rem; right: 0.55rem; }
+
+.col-label {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 110, "wght" 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--blue);
+  display: inline-block;
+  background-color: var(--yellow);
+  padding: 0.1rem 0.4rem;
+}
+
+.col-label--blue {
+  background-color: var(--blue);
+  color: var(--yellow);
+}
+
+.todo-tag {
+  margin: 0.55rem 0 0;
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--blue);
+  background-color: var(--yellow);
+  border: 2px solid var(--blue);
+  padding: 0.12rem 0.42rem;
+}
+
+.todo-tag--inline {
+  margin: 0 0.35rem 0 0;
+  vertical-align: baseline;
+}
+
+/* =====================================================================
+   SPREAD 01: COVER (approved first screen)
+   ===================================================================== */
+
+.cover {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  min-height: 100vh;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(1rem, 2.4vw, 2rem);
+  background-color: var(--paper);
+  border-bottom: 4px solid var(--blue);
+  isolation: isolate;
+}
+
+.block-pink-top {
+  top: -4%;
+  right: -3%;
+  width: 34vw;
+  min-width: 200px;
+  height: 36vh;
+  background-color: var(--pink);
+  transform: rotate(-4deg);
+}
+
+.block-pink-bar {
+  bottom: 11%;
+  left: -3%;
+  width: 26vw;
+  min-width: 150px;
+  height: 11vh;
+  background-color: var(--pink);
+  transform: rotate(3deg);
+}
+
+.block-yellow-main {
+  bottom: -6%;
+  left: 16%;
+  width: 58vw;
+  height: 44vh;
+  background-color: var(--yellow);
+  transform: rotate(-2.5deg);
+}
+
+.block-yellow-strip {
+  top: 12%;
+  left: -2%;
+  width: 22vw;
+  min-width: 130px;
+  height: 16vh;
+  background-color: var(--yellow);
+  transform: rotate(5deg);
+}
+
+/* Misregistration start offsets for pink and blue layers */
+.ink-layer--pink,
+.ink-reg--pink {
+  transform: translate(-18px, -10px);
+  transition: transform 620ms cubic-bezier(0.2, 1.38, 0.32, 1);
+}
+
+.ink-reg--blue {
+  transform: translate(18px, 10px);
+  transition: transform 620ms cubic-bezier(0.2, 1.38, 0.32, 1);
+}
+
+.cover.is-registered .ink-layer--pink,
+.cover.is-registered .ink-reg--pink,
+.cover.is-registered .ink-reg--blue {
+  transform: translate(0, 0);
+}
+
+/* Masthead */
+.masthead {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1.85fr 1.15fr 0.6fr;
+  border-top: 3px solid var(--blue);
+  border-bottom: 3px solid var(--blue);
+  background-color: var(--paper);
+}
+
+.masthead-col {
+  padding: 0.75rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.masthead-col + .masthead-col {
+  border-left: 3px solid var(--blue);
+}
+
+.masthead-col p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.3;
+  color: var(--blue);
+}
+
+.issue-stamp {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  width: fit-content;
+  background-color: var(--yellow);
+  border: 3px solid var(--blue);
+  padding: 0.35rem 0.75rem;
+  transform: rotate(-1.6deg);
+}
+
+.issue-num {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 115, "wght" 850;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  background-color: var(--blue);
+  color: var(--yellow);
+  padding: 0.1rem 0.45rem;
+}
+
+.issue-title {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--blue);
+}
+
+.mono-meta {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 85, "wght" 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-align: right;
+}
+
+/* Variable-width centerpiece name */
+.name-stage {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: clamp(0.75rem, 2vw, 1.5rem) 0;
+  min-height: 0;
+  user-select: none;
+}
+
+.name-primary,
+.name-ghost {
+  grid-area: 1 / 1;
+  margin: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: clamp(2.9rem, 13.8vw, 12.2rem);
+  font-variation-settings: "wdth" var(--name-wdth), "wght" var(--name-wght);
+  line-height: 0.84;
+  letter-spacing: -0.025em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  mix-blend-mode: multiply;
+  will-change: font-variation-settings, transform;
+}
+
+.name-primary {
+  color: var(--blue);
+  transform-origin: center;
+}
+
+.name-ghost {
+  color: var(--pink);
+  pointer-events: none;
+}
+
+.name-primary span:first-child,
+.name-ghost span:first-child {
+  transform: rotate(-1.4deg) translateX(-1%);
+}
+
+.name-primary span:last-child,
+.name-ghost span:last-child {
+  transform: rotate(1deg) translateX(1.2%);
+}
+
+/* Cover footer */
+.cover-footer {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1.55fr 1fr 0.85fr;
+  border-top: 3px solid var(--blue);
+  border-bottom: 3px solid var(--blue);
+  background-color: var(--paper);
+}
+
+.footer-col {
+  padding: 0.85rem 0.95rem;
+}
+
+.footer-col + .footer-col {
+  border-left: 3px solid var(--blue);
+}
+
+.footer-copy {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.42;
+  color: var(--blue);
+  max-width: 42ch;
+}
+
+.footer-links {
+  margin: 0.55rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.55rem;
+  align-items: center;
+}
+
+.footer-links a,
+.cover-toc a,
+.contact-dl a,
+.back-to-top,
+.zine-entry-link {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  padding: 0 0.1rem;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible,
+.cover-toc a:hover,
+.cover-toc a:focus-visible,
+.contact-dl a:hover,
+.contact-dl a:focus-visible,
+.back-to-top:hover,
+.back-to-top:focus-visible,
+.zine-entry-link:hover,
+.zine-entry-link:focus-visible {
+  background-color: var(--yellow);
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.cover-toc {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.footer-col--sticker-slot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.slot-hint {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 85, "wght" 700;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  text-align: right;
+  color: var(--blue);
+}
+
+/* Draggable bright Resume sticker (scoped to .cover so it never covers inside spreads) */
+.resume-sticker {
+  position: absolute;
+  right: clamp(1rem, 4.5vw, 4rem);
+  bottom: clamp(4.8rem, 11vh, 7.5rem);
+  z-index: 20;
+  width: clamp(128px, 14vw, 174px);
+  height: clamp(128px, 14vw, 174px);
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  color: var(--blue);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transform: translate(0px, 0px) rotate(9deg);
+  border-radius: 50%;
+}
+
+.resume-sticker.is-dragging {
+  cursor: grabbing;
+}
+
+.sticker-bg {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sticker-text {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  line-height: 1.05;
+}
+
+.sticker-kicker {
+  font-family: var(--font-body);
+  font-size: clamp(0.56rem, 0.7vw, 0.68rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--blue);
+  margin-bottom: 0.18rem;
+}
+
+.sticker-main {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 110, "wght" 900;
+  font-size: clamp(1.02rem, 1.45vw, 1.38rem);
+  letter-spacing: -0.01em;
+  color: var(--blue);
+}
+
+.sticker-sub {
+  margin-top: 0.22rem;
+  font-family: var(--font-body);
+  font-size: clamp(0.68rem, 0.85vw, 0.82rem);
+  font-weight: 700;
+  background-color: var(--blue);
+  color: var(--yellow);
+  padding: 0.08rem 0.35rem;
+}
+
+/* =====================================================================
+   SHARED INSIDE SPREAD CHROME
+   ===================================================================== */
+
+.spread {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: clamp(2.5rem, 6vw, 4.75rem) clamp(1rem, 2.8vw, 2.5rem);
+  background-color: var(--paper);
+  border-bottom: 4px solid var(--blue);
+  isolation: isolate;
+}
+
+.spread-head {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.75rem 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 3px solid var(--blue);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.spread-head--back {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.spread-num-wrap {
+  display: grid;
+  line-height: 0.8;
+  user-select: none;
+}
+
+.spread-num,
+.spread-num-ghost {
+  grid-area: 1 / 1;
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 68, "wght" 900;
+  font-size: clamp(3.4rem, 9vw, 6.2rem);
+  letter-spacing: -0.04em;
+  mix-blend-mode: multiply;
+}
+
+.spread-num {
+  color: var(--blue);
+}
+
+.spread-num-ghost {
+  color: var(--pink);
+  transform: translate(-6px, -4px);
+}
+
+.spread-kicker {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 95, "wght" 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--blue);
+}
+
+.spread-kicker--inverted {
+  color: var(--yellow);
+}
+
+.spread-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 122, "wght" 900;
+  font-size: clamp(2rem, 5.4vw, 4rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--blue);
+}
+
+.spread-count {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 90, "wght" 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  background-color: var(--yellow);
+  border: 2px solid var(--blue);
+  color: var(--blue);
+  padding: 0.28rem 0.6rem;
+  transform: rotate(2deg);
+  white-space: nowrap;
+}
+
+/* =====================================================================
+   SPREAD 02: ENTRIES LOG
+   ===================================================================== */
+
+.block-log-yellow {
+  top: 6%;
+  left: -4%;
+  width: 28vw;
+  min-width: 180px;
+  height: 76%;
+  background-color: var(--yellow);
+  transform: rotate(-2deg);
+}
+
+.block-log-pink {
+  bottom: -8%;
+  right: -3%;
+  width: 30vw;
+  min-width: 160px;
+  height: 22vh;
+  background-color: var(--pink);
+  transform: rotate(-3.5deg);
+}
+
+.log-layout {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.82fr 2.18fr;
+  border-bottom: 3px solid var(--blue);
+}
+
+.log-rail {
+  padding: 1.5rem 1.4rem 1.5rem 0;
+  border-right: 3px solid var(--blue);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.rail-copy {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.48;
+  color: var(--blue);
+  max-width: 28ch;
+}
+
+.rail-copy--small {
+  font-size: 0.88rem;
+}
+
+.rail-stamp {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  background-color: var(--blue);
+  color: var(--yellow);
+  padding: 0.6rem 0.8rem;
+  border: 3px solid var(--blue);
+  transform: rotate(-2.5deg);
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 105, "wght" 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+}
+
+.rail-stamp span {
+  font-size: 0.68rem;
+  color: var(--paper);
+}
+
+.log-main {
+  padding: 0 0 0 1.75rem;
+  background-color: var(--paper);
+}
+
+.zine-entry {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.75rem 0;
+  border-bottom: 3px solid var(--blue);
+}
+
+.zine-entry-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.zine-entry-id {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 70, "wght" 900;
+  font-size: 3.1rem;
+  line-height: 0.88;
+  color: var(--blue);
+}
+
+.zine-entry-date {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 90, "wght" 700;
+  font-size: 0.86rem;
+  color: var(--blue);
+}
+
+.zine-tag {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 110, "wght" 850;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background-color: var(--yellow);
+  color: var(--blue);
+  border: 2px solid var(--blue);
+  padding: 0.14rem 0.45rem;
+  transform: rotate(-2deg);
+}
+
+.zine-entry-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 116, "wght" 850;
+  font-size: clamp(1.45rem, 2.8vw, 2.2rem);
+  line-height: 1.05;
+  color: var(--blue);
+}
+
+.zine-entry-summary {
+  margin: 0.65rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.58;
+  color: var(--blue);
+  max-width: 58ch;
+}
+
+.zine-entry-links {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.25rem;
+}
+
+.zine-entry-link {
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.zine-empty {
+  padding: 2rem 0;
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.log-more {
+  padding: 1.35rem 0 1.6rem;
+}
+
+.log-more-label {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 105, "wght" 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--blue);
+}
+
+.log-more-copy {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--blue);
+  max-width: 56ch;
+}
+
+/* =====================================================================
+   SPREAD 03: LEARNING NOW
+   ===================================================================== */
+
+.block-learn-pink {
+  top: -5%;
+  right: -4%;
+  width: 34vw;
+  min-width: 180px;
+  height: 28vh;
+  background-color: var(--pink);
+  transform: rotate(3.2deg);
+}
+
+.block-learn-yellow {
+  bottom: -6%;
+  right: 8%;
+  width: 44vw;
+  height: 24vh;
+  background-color: var(--yellow);
+  transform: rotate(-1.8deg);
+}
+
+.learning-grid {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.18fr 1.62fr;
+  border: 3px solid var(--blue);
+}
+
+.learning-slab {
+  background-color: var(--blue);
+  color: var(--paper);
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.slab-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 125, "wght" 900;
+  font-size: clamp(2.4rem, 5.2vw, 4.1rem);
+  line-height: 0.88;
+  color: var(--yellow);
+  letter-spacing: -0.02em;
+}
+
+.lang-stack {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--paper);
+}
+
+.lang-item {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3.6vw, 2.75rem);
+  line-height: 1.1;
+  color: var(--paper);
+  padding: 0.45rem 0;
+  border-bottom: 2px solid var(--paper);
+  text-transform: uppercase;
+}
+
+/* Editorial variable-width rhythm across the five languages */
+.lang-item--1 { font-variation-settings: "wdth" 135, "wght" 850; }
+.lang-item--2 { font-variation-settings: "wdth" 78, "wght" 900; }
+.lang-item--3 { font-variation-settings: "wdth" 102, "wght" 800; }
+.lang-item--4 { font-variation-settings: "wdth" 130, "wght" 850; }
+.lang-item--5 { font-variation-settings: "wdth" 82, "wght" 900; }
+
+.slab-footnote {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--yellow);
+  max-width: 34ch;
+}
+
+.learning-notes {
+  background-color: var(--paper);
+  display: flex;
+  flex-direction: column;
+}
+
+.note-block {
+  padding: clamp(1.25rem, 2.8vw, 2rem);
+  border-bottom: 3px solid var(--blue);
+}
+
+.note-headline {
+  margin: 0.25rem 0 0.2rem;
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 115, "wght" 850;
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  line-height: 1.08;
+  color: var(--blue);
+}
+
+.note-copy {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: var(--blue);
+  max-width: 52ch;
+}
+
+.next-issue-callout {
+  margin: clamp(1.25rem, 2.8vw, 2rem);
+  padding: 1.15rem 1.25rem;
+  background-color: var(--yellow);
+  border: 3px solid var(--blue);
+  transform: rotate(-1.2deg);
+}
+
+.callout-stamp {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 110, "wght" 850;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  background-color: var(--blue);
+  color: var(--yellow);
+  padding: 0.1rem 0.45rem;
+  margin-bottom: 0.45rem;
+}
+
+.next-issue-callout p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.48;
+  color: var(--blue);
+  max-width: 48ch;
+}
+
+/* =====================================================================
+   SPREAD 04: BACK COVER — RESUME & CONTACT
+   ===================================================================== */
+
+.block-back-pink {
+  top: 0;
+  right: -3%;
+  width: 30vw;
+  min-width: 170px;
+  height: 36vh;
+  background-color: var(--pink);
+  transform: rotate(-3deg);
+}
+
+.block-back-yellow {
+  bottom: -6%;
+  left: -3%;
+  width: 46vw;
+  height: 26vh;
+  background-color: var(--yellow);
+  transform: rotate(2deg);
+}
+
+.back-grid {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 2rem auto 0;
+  display: grid;
+  grid-template-columns: 1.28fr 1fr;
+  border: 3px solid var(--blue);
+}
+
+.resume-sheet {
+  background-color: var(--yellow);
+  padding: clamp(1.5rem, 3.2vw, 2.5rem);
+  border-right: 3px solid var(--blue);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.resume-sheet-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 118, "wght" 900;
+  font-size: clamp(1.8rem, 3.6vw, 2.75rem);
+  line-height: 1;
+  color: var(--blue);
+}
+
+.resume-sheet-copy {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: var(--blue);
+  max-width: 38ch;
+}
+
+.resume-cta {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 112, "wght" 850;
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+  background-color: var(--blue);
+  color: var(--yellow);
+  border: 3px solid var(--blue);
+  padding: 0.75rem 1.2rem;
+  text-decoration: none;
+  transform: rotate(-1deg);
+}
+
+.resume-cta:hover,
+.resume-cta:focus-visible {
+  background-color: var(--paper);
+  color: var(--blue);
+}
+
+.resume-meta {
+  margin: 0.35rem 0 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--blue);
+}
+
+.resume-meta code {
+  background-color: var(--paper);
+}
+
+.contact-sheet {
+  background-color: var(--paper);
+  padding: clamp(1.5rem, 3.2vw, 2.5rem);
+}
+
+.contact-dl {
+  margin: 0.5rem 0 0;
+}
+
+.contact-row {
+  padding: 0.8rem 0;
+  border-bottom: 2px solid var(--blue);
+}
+
+.contact-row:last-child {
+  border-bottom: none;
+}
+
+.contact-row dt {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 100, "wght" 800;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--blue);
+  margin-bottom: 0.15rem;
+}
+
+.contact-row dd {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--blue);
+  overflow-wrap: anywhere;
+}
+
+.colophon {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 2rem auto 0;
+  padding-top: 1.1rem;
+  border-top: 3px solid var(--blue);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  background-color: var(--paper);
+}
+
+.colophon-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 110, "wght" 850;
+  font-size: 0.88rem;
+  letter-spacing: 0.03em;
+  color: var(--blue);
+}
+
+.colophon-meta {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--blue);
+}
+
+.back-to-top {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 100, "wght" 800;
+  font-size: 0.86rem;
+}
+
+/* =====================================================================
+   RESPONSIVE BREAKPOINTS
+   ===================================================================== */
+
+@media (max-width: 820px) {
+  .masthead {
+    grid-template-columns: 1.5fr 1fr;
+  }
+
+  .masthead-col--date {
+    display: none;
+  }
+
+  .name-primary,
+  .name-ghost {
+    font-size: clamp(2.7rem, 14.8vw, 7.6rem);
+  }
+
+  .cover-footer {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-col--sticker-slot {
+    display: none;
+  }
+
+  .resume-sticker {
+    right: 0.85rem;
+    bottom: 6.2rem;
+    width: 118px;
+    height: 118px;
+  }
+
+  .log-layout,
+  .learning-grid,
+  .back-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .log-rail {
+    border-right: none;
+    border-bottom: 3px solid var(--blue);
+    padding: 1.25rem 0;
+  }
+
+  .log-main {
+    padding: 0 0.75rem;
+  }
+
+  .resume-sheet {
+    border-right: none;
+    border-bottom: 3px solid var(--blue);
+  }
+
+  .spread-head {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .spread-count {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 560px) {
+  .cover {
+    padding: 0.75rem;
+  }
+
+  .masthead {
+    grid-template-columns: 1fr;
+  }
+
+  .masthead-col + .masthead-col {
+    border-left: none;
+    border-top: 2px solid var(--blue);
+  }
+
+  .issue-stamp {
+    transform: rotate(-1deg);
+  }
+
+  .name-primary,
+  .name-ghost {
+    font-size: clamp(2.5rem, 15.5vw, 4.6rem);
+  }
+
+  .cover-footer {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-col + .footer-col {
+    border-left: none;
+    border-top: 2px solid var(--blue);
+  }
+
+  .footer-col {
+    padding: 0.65rem 0.75rem;
+  }
+
+  .resume-sticker {
+    top: 6.6rem;
+    right: 0.65rem;
+    bottom: auto;
+    width: 108px;
+    height: 108px;
+  }
+
+  .zine-entry {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .zine-entry-meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.75rem;
+  }
+
+  .zine-entry-id {
+    font-size: 2.2rem;
+  }
+
+  .next-issue-callout {
+    transform: rotate(0deg);
+  }
+
+  .colophon {
+    flex-direction: column;
+  }
+}
+
+/* =====================================================================
+   REDUCED MOTION
+   ===================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-layer--pink,
+  .ink-reg--pink,
+  .ink-reg--blue {
+    transform: translate(0, 0) !important;
+    transition: none !important;
+  }
+}
