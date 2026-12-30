@@ -21,8 +21,7 @@ window.NOTEBOOK_ENTRIES = [
     links: [
       {
         label: "Source",
-        url: null,
-        todo: "TODO: add GitHub repository URL for this portfolio once pushed."
+        url: "https://akshatrathod167.github.io/Portfolio-Website/"
       }
     ]
   },
